@@ -16,6 +16,7 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Logo from '../assets/Logo-new.webp';
 import { Autocomplete, TextField } from '@mui/material';
+import { Link } from 'react-router-dom';
 
 
 
@@ -37,14 +38,28 @@ function DrawerAppBar(props) {
       </Typography>
       <Divider />
       <List>
-        {navItems.map((item) => (
-          <ListItem key={item} disablePadding>
-            <ListItemButton sx={{ textAlign: 'center' }}>
-              <ListItemText primary={item} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
+  {navItems.map((item) => {
+    let path = "/";
+    if (item === "Shop") path = "/shop";
+    if (item === "Offers") path = "/offers";
+    if (item === "Contact") path = "/contact";
+    if (item === "Pages") path = "/pages";
+
+    return (
+      <ListItem key={item} disablePadding>
+        <ListItemButton
+          component={Link}
+          to={path}
+          sx={{ textAlign: "center" }}
+          onClick={() => setMobileOpen(false)} // closes drawer after click
+        >
+          <ListItemText primary={item} />
+        </ListItemButton>
+      </ListItem>
+    );
+  })}
+</List>
+
     </Box>
   );
 
@@ -81,11 +96,26 @@ function DrawerAppBar(props) {
     />
   </Box>
   <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-    {navItems.map((item) => (
-      <Button key={item} sx={{ color: '#000' }}>
-        {item}
-      </Button>
-    ))}
+    {navItems.map((item) => {
+  // define routes for each button
+  let path = "/";
+  if (item === "Shop") path = "/shop";
+  if (item === "Offers") path = "/offers";
+  if (item === "Contact") path = "/contact";
+  if (item === "Pages") path = "/pages";
+
+  return (
+    <Button
+      key={item}
+      component={Link}
+      to={path}
+      sx={{ color: "#000", textTransform: "none" }}
+    >
+      {item}
+    </Button>
+  );
+})}
+
     <Button variant="contained" sx={{backgroundColor: '#009f7f' ,ml: 2}}>Join</Button>
     <Button variant="contained" sx={{backgroundColor: '#009f7f' ,ml: 2}}>Become a seller</Button>
   </Box>

@@ -1,6 +1,8 @@
 import React from 'react';
 import Header from './Header';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Outlet } from 'react-router';
+
 
 const Layout = () => {
   return (

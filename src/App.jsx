@@ -6,32 +6,31 @@ import Basket from './components/Basket';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './components/Home';
+import { Shop } from '@mui/icons-material';
+import Register from './components/Authentication/Register';
+import Signin from './components/Authentication/Signin';
+
+
 
 
 function App() {
   return (
-    <>
     <BrowserRouter>
-    <Routes>
-        <Route path='/' element={<Layout />}> 
-
-          <Route index element={<Home />}></Route>
-             <Route path='offers' element={<h1>Offers</h1>} />
-              <Route path='shops' element={<h1>Shops</h1>} />
-              <Route path='contacts' element={<h1>Contacts</h1>} />
+      <Routes>
+        {/* Layout and nested pages */}
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="shop" element={<>This is shop page.</>} />
+          <Route path="offers" element={<>This is offers page.</>} />
+          <Route path="contact" element={<>This is contact page.</>} />
+          <Route path="pages" element={<>This is pages.</>} />
         </Route>
-     </Routes>   
+
+        {/* Auth routes */}
+        <Route path="/register" element={<Register />} />
+        <Route path="/signin" element={<Signin />} />
+      </Routes>
     </BrowserRouter>
-
-
-
-
-    <Header />
-    <Hero />
-    <Coupons />
-    <Products />
-    <Basket />
-    </>
   );
 }
 
